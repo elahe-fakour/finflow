@@ -8,7 +8,7 @@
   --surface-raised: #ffffff;
   --surface-muted: #e8f4f1;
   --text-primary: #17243d;
-  --text-secondary: #50657b;
+  --text-secondary: #40566b;
   --border-subtle: #d9e6e3;
   --action-primary: #117d73;
   --action-primary-hover: #0c625b;
@@ -91,8 +91,8 @@
   --text-page-title--line-height: var(--type-page-title-line-height);
   --text-section-title: var(--type-section-title-size);
   --text-section-title--line-height: var(--type-section-title-line-height);
-  --text-xs: 0.9375rem;
-  --text-xs--line-height: 1.4rem;
+  --text-xs: 1rem;
+  --text-xs--line-height: 1.5rem;
   --text-sm: 1.0625rem;
   --text-sm--line-height: 1.6rem;
   --text-base: 1.125rem;
