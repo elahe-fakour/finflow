@@ -1,6 +1,6 @@
 import { LogoutButton } from "@/components/auth/logout-button";
 import type { AuthenticatedUser } from "@/lib/auth/auth-types";
-import { Bell, Building2, Search } from "lucide-react";
+import { ArrowRight, Bell, Building2, Search } from "lucide-react";
 
 type AppTopbarProps = {
   user: AuthenticatedUser;
@@ -13,17 +13,30 @@ function AppTopbar({ user }: AppTopbarProps) {
   return (
     <header className="print-hidden sticky top-0 z-30 flex h-20 shrink-0 items-center border-b border-border bg-surface/95 shadow-sm backdrop-blur-xl">
       <div className="flex w-full items-center gap-2 px-3 sm:gap-3 sm:px-5 lg:gap-4 lg:px-8">
-        <div
-          aria-label="Search will be available in a future milestone"
-          className="flex h-12 min-w-0 flex-1 items-center gap-3 rounded-full border border-border bg-muted/50 px-3.5 text-base text-muted-foreground shadow-sm sm:px-5"
+        <form
+          action="/search"
+          aria-label="Search FinFlow"
+          className="flex h-12 min-w-0 flex-1 items-center gap-3 rounded-full border border-border bg-muted/50 px-3.5 text-base text-muted-foreground shadow-sm focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 sm:px-5"
           role="search"
         >
           <Search aria-hidden="true" className="size-5 shrink-0 text-secondary-foreground" />
-          <span className="truncate">Search transactions, invoices, and customers</span>
-          <kbd className="ml-auto hidden shrink-0 rounded-full border border-border bg-card px-2.5 py-1 font-mono text-xs text-secondary-foreground sm:inline-flex">
-            ⌘ K
-          </kbd>
-        </div>
+          <input
+            aria-label="Search transactions, invoices, and customers"
+            className="h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-base text-foreground outline-none placeholder:text-secondary-foreground focus-visible:ring-0"
+            maxLength={100}
+            minLength={2}
+            name="q"
+            placeholder="Search transactions, invoices, and customers"
+            type="search"
+          />
+          <button
+            aria-label="Search"
+            className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            type="submit"
+          >
+            <ArrowRight aria-hidden="true" className="size-4" />
+          </button>
+        </form>
 
         <div className="hidden h-12 items-center gap-2 rounded-full border border-border bg-card px-4 text-base font-semibold text-foreground shadow-sm lg:flex">
           <Building2 aria-hidden="true" className="size-5 text-secondary-foreground" />
