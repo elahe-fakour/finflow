@@ -16,13 +16,13 @@ function AppTopbar({ user }: AppTopbarProps) {
         <form
           action="/search"
           aria-label="Search FinFlow"
-          className="flex h-12 min-w-0 flex-1 items-center gap-3 rounded-full border border-border bg-muted/50 px-3.5 text-base text-muted-foreground shadow-sm focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 sm:px-5"
+          className="flex h-12 min-w-0 flex-1 items-center gap-3 rounded-full border border-border bg-muted/50 px-3.5 text-base text-muted-foreground shadow-sm transition-[background-color,border-color,box-shadow] duration-200 hover:border-primary/40 focus-within:border-primary focus-within:bg-card focus-within:ring-2 focus-within:ring-primary/20 sm:px-5"
           role="search"
         >
-          <Search aria-hidden="true" className="size-5 shrink-0 text-secondary-foreground" />
+          <Search aria-hidden="true" className="size-5 shrink-0 text-primary" />
           <input
             aria-label="Search transactions, invoices, and customers"
-            className="h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-base text-foreground outline-none placeholder:text-secondary-foreground focus-visible:ring-0"
+            className="global-search-input h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-base text-foreground placeholder:text-secondary-foreground"
             maxLength={100}
             minLength={2}
             name="q"
@@ -31,7 +31,7 @@ function AppTopbar({ user }: AppTopbarProps) {
           />
           <button
             aria-label="Search"
-            className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm transition-all duration-200 hover:scale-105 hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             type="submit"
           >
             <ArrowRight aria-hidden="true" className="size-4" />

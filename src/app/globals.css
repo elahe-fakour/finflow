@@ -137,6 +137,12 @@ select {
   min-height: 2.75rem;
 }
 
+.global-search-input,
+.global-search-input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
 textarea {
   line-height: 1.5;
 }
